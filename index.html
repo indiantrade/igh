@@ -3,23 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stock Advisor Group – Stock Market Education</title>
-<meta name="description" content="Stock market education and learning community on Telegram. Educational content only.">
+<title>Stock Learners | Gautam Jha – Learn the Stock Market on Telegram</title>
+<meta name="description" content="Free stock market education on Telegram: basics, chart reading, risk management and trading psychology, explained simply.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+:root{
+  --paper:#f6f4ee;
+  --grid:#dcdfe6;
+  --ink:#14213d;
+  --ink-soft:#4a5570;
+  --mark:#ffd23f;
+  --blue:#1d4ed8;
+  --card:#ffffff;
+  --line:#c9cfdb;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{font-family:Roboto,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,#050b2e 0%,#0a2a63 55%,#0b4f95 100%);background-attachment:fixed;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
-.card{width:100%;max-width:395px;background:#06122b;border-radius:30px;padding:30px 20px 22px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.45)}
-.avatar{width:114px;height:114px;border-radius:50%;border:4px solid #00d9ff;object-fit:cover;display:block;margin:0 auto 18px}
-h1{font-size:clamp(20px,6.2vw,26px);font-weight:800;line-height:1.2;margin-bottom:20px}
-.btn{display:block;width:100%;padding:15px 10px;border-radius:999px;background:linear-gradient(90deg,#00e1ff,#00f5a0);color:#000;font-weight:800;font-size:17px;text-decoration:none;transition:transform .15s}
-.btn:active{transform:scale(.97)}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-ul{list-style:none;margin:20px 0;display:grid;gap:11px}
-li{font-size:clamp(14px,4.2vw,17px);color:#d8dde8;line-height:1.35}
-#redir{margin:12px 0 8px;font-size:12px;color:#9fb3d1;min-height:20px}
-.disc{font-size:11px;color:#7d889c;line-height:1.5}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  line-height:1.6;
+  font-size:16px;
+  padding-bottom:0;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;line-height:1.15;letter-spacing:-.01em}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+
+header{padding:18px 0 6px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);background:#fff}
+.brand span{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.05rem;line-height:1.2}
+.brand small{display:block;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.8rem;color:var(--ink-soft)}
+
+.hero{padding:34px 0 40px}
+.hero h1{font-size:clamp(2.1rem,8.5vw,3.4rem);font-weight:800}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 .08em}
+.hero p{margin:18px 0 26px;font-size:1.08rem;color:var(--ink-soft);max-width:34em}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;
+  padding:15px 26px;border-radius:12px;border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--mark);
+  transition:transform .15s,box-shadow .15s;
+  min-height:52px;
+}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--mark)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.note{margin-top:14px;font-size:.88rem;color:var(--ink-soft)}
+
+section{padding:30px 0}
+section h2{font-size:clamp(1.55rem,5.5vw,2.1rem);font-weight:800;margin-bottom:8px}
+.lead{color:var(--ink-soft);margin-bottom:20px;max-width:36em}
+
+.topics{display:grid;gap:12px;grid-template-columns:1fr}
+.topic{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:16px 18px}
+.topic h3{font-size:1.1rem;margin-bottom:4px;font-weight:600}
+.topic p{font-size:.96rem;color:var(--ink-soft)}
+.topic:nth-child(odd){border-left:8px solid var(--mark)}
+.topic:nth-child(even){border-left:8px solid var(--blue)}
+
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:14px 16px}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--mark);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;display:grid;place-items:center}
+.steps b{display:block;margin-bottom:2px}
+.steps span{font-size:.95rem;color:var(--ink-soft)}
+
+.who{background:var(--ink);color:#fff;border-radius:14px;padding:26px 22px}
+.who h2{color:#fff}
+.who ul{list-style:none;display:grid;gap:10px;margin-top:12px}
+.who li{padding-left:28px;position:relative}
+.who li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:3px solid var(--mark);border-bottom:3px solid var(--mark);transform:rotate(-45deg)}
+
+.cta{text-align:center;padding:40px 0 24px}
+.cta p{margin:6px auto 22px;color:var(--ink-soft);max-width:30em}
+
+.disclaimer{background:rgba(255,255,255,.85);border:2px dashed var(--ink-soft);border-radius:10px;padding:18px;font-size:.85rem;color:var(--ink-soft);margin:10px 0 28px}
+.disclaimer b{color:var(--ink)}
+.promo{margin-bottom:8px;font-size:.92rem}
+.promo a{color:var(--blue);text-decoration:none}
+.promo a:hover{text-decoration:underline}
+footer{padding:6px 0 28px;font-size:.82rem;color:var(--ink-soft);text-align:center}
+
+
+@media(min-width:640px){
+  .topics{grid-template-columns:1fr 1fr}
+  .hero{padding:56px 0 56px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -31,26 +109,91 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1172480435433491');
+fbq('init', '1517945720217163');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1172480435433491&ev=PageView&noscript=1"
+src="https://www.facebook.com/tr?id=1517945720217163&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body>
-<main class="card">
-  <img class="avatar" src="https://iili.io/oq0wQJn.jpg" alt="Stock Advisor Group">
-  <h1>𝑺𝑻𝑶𝑪𝑲 𝑨𝑫𝑽𝑰𝑺𝑶𝑹 𝑮𝑹𝑶𝑼𝑷 ™</h1>
-  <a class="btn" href="https://t.me/+OqScNwZKKJFhMzk1" target="_blank" rel="noopener">Join Telegram</a>
-  <ul>
-    <li>📊 Stock Market Education</li>
-    <li>📚 Learn Nifty, BankNifty &amp; Sensex Basics</li>
-    <li>🎓 Beginner-Friendly Learning</li>
-  </ul>
-  <a class="btn" href="https://t.me/+OqScNwZKKJFhMzk1" target="_blank" rel="noopener">Join Telegram</a>
-    <p class="disc">Disclaimer: This page is for educational purposes only and is not investment advice. We are not SEBI registered. Market investments are subject to risk; no profit or return is guaranteed.</p>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="https://i.ibb.co/Xx7MNmsr/l-Z-Tq5-eb-Jc-Pr-USQ9g-Gmhwbra-V0-SAbrj-ETSl9e-E-j8fmq4-Tv-To-Bg-GIy3u-Nc097-N0m-Ib5-NF-31cd-BEu-2-Y6uy-A.jpg" alt="Stock Learners logo" width="48" height="48">
+      <span>STOCK LEARNERS | GAUTAM JHA<small>Stock market education</small></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>Learn the stock market, <span class="hl">one lesson at a time</span></h1>
+      <p>A Telegram channel for beginners and learners. Understand how the market works, how to read charts, and how to manage risk, explained in simple language.</p>
+      <a class="btn" href="https://t.me/+DHbIc5iqByAwNjM1" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3L2.6 11.7c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.3-1.4zM8.5 13.8l9.8-6.2c.5-.3.9-.1.5.2l-8.2 7.400-.3 3.200z"/></svg>
+        Join Telegram Channel
+      </a>
+      <p class="note">Free to join. Learning content only.</p>
+    </div>
+
+    <section>
+      <h2>What you will learn</h2>
+      <p class="lead">Simple topics, explained step by step so you can build your knowledge at your own pace.</p>
+      <div class="topics">
+        <div class="topic"><h3>Market basics</h3><p>What stocks, indices, Nifty and Bank Nifty are, and how the market works.</p></div>
+        <div class="topic"><h3>Chart reading</h3><p>Candlesticks, support and resistance, and trends, with clear examples.</p></div>
+        <div class="topic"><h3>Risk management</h3><p>Position sizing, stop-loss and why protecting capital comes first.</p></div>
+        <div class="topic"><h3>Trading psychology</h3><p>Handling fear, greed and impatience while you learn.</p></div>
+        <div class="topic"><h3>Options basics</h3><p>Understand calls, puts and premiums before you ever place a trade.</p></div>
+        <div class="topic"><h3>Market updates</h3><p>Learn how news and events can affect the market.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to get started</h2>
+      <ol class="steps">
+        <li><div><b>Tap the Join button</b><span>It opens our channel in Telegram.</span></div></li>
+        <li><div><b>Read the pinned lessons</b><span>Start with the basics and move forward slowly.</span></div></li>
+        <li><div><b>Practice and ask questions</b><span>Use what you learn on paper or a demo account first.</span></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="who">
+        <h2>Who this is for</h2>
+        <ul>
+          <li>Beginners who want to understand the market from scratch</li>
+          <li>Students and working professionals learning in their spare time</li>
+          <li>Anyone who wants to make informed decisions, not guesses</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Start learning today</h2>
+      <p>Join the Stock Learners community on Telegram and build your market knowledge step by step.</p>
+      <a class="btn" href="https://t.me/+DHbIc5iqByAwNjM1" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3L2.6 11.7c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.3-1.4zM8.5 13.8l9.8-6.2c.5-.3.9-.1.5.2l-8.2 7.400-.3 3.200z"/></svg>
+        Join Telegram Channel
+      </a>
+    </section>
+
+    <div class="disclaimer">
+      <b>Disclaimer:</b> This channel is for educational purposes only. We are not SEBI registered investment advisers, and nothing shared here is investment advice or a recommendation to buy or sell any security. We do not promise or guarantee profits or returns. Stock market investments and trading involve risk, and you can lose money. Past performance does not indicate future results. Please do your own research or consult a qualified financial adviser before making any decision.
+    </div>
+
+  </div>
 </main>
+
+<footer>
+  <div class="wrap"><p class="promo">Promoted By <a href="https://t.me/+3XoqJNLxYHswNTc1" rel="noopener"><b>AD BUILD AGENCY</b></a></p>&copy; 2026 Stock Learners | Gautam Jha. All rights reserved. Telegram is a trademark of its respective owner and is not affiliated with this page.</div>
+</footer>
+
+
 </body>
 </html>
